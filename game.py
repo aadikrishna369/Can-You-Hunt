@@ -68,6 +68,8 @@ class SoundManager:
     def __init__(self):
         self.sounds = {}
 
+        self.load_sound("shoot", "assets/audio/shoot_sfx.mp3")
+
     def load_sound(self, name, path):
         sound = pygame.mixer.Sound(path)
         self.sounds[name] = sound
@@ -89,6 +91,11 @@ class AssetManager:
         self.load_image("sniper", "assets/images/tile_0013.png", scale)
         self.load_image("axe", "assets/images/tile_0009.png", scale)
         self.load_image("bullet", "assets/images/bullet2.png", scale*0.6)
+
+        self.load_image("car1", "assets/images/car1.png", scale)
+        self.load_image("car2", "assets/images/car2.png", scale)
+        self.load_image("car3", "assets/images/car3.png", scale)
+        self.load_image("car4", "assets/images/car4.png", scale)
 
     def load_font(self, name, path, size=18):
         asset = pygame.font.Font(path, size)

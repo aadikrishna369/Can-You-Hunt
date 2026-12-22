@@ -141,6 +141,37 @@ class Bullet:
         self.rect = self.image.get_rect(center=self.position)
         window.blit(self.image, self.rect)
 
+class Placeholder:
+    def __init__(self, image, position):
+        self.image = image 
+        self.position = position
+
+        self.rect = self.image.get_rect(center=self.position)
+
+    def update(self, dt):
+        pass
+
+    def draw(self, window):
+        window.blit(self.image, self.rect)
+
+class Car:
+    def __init__(self, sm, am:AssetManager):
+        self.parts = [am.get_asset("car1"), am.get_asset("car2"), am.get_asset("car3"), am.get_asset("car4")]
+        self.size = vec2(*self.parts[0].get_size())
+
+        self.image = pygame.Surface(self.size*2)
+        self.image.set_colorkey((0,0,0))
+        self.image.blit(self.parts[0], (0,0))
+        self.image.blit(self.parts[1], (self.size.x,0))
+        self.image.blit(self.parts[3], self.size)
+        self.image.blit(self.parts[2], (0,self.size.y))
+        
+
+    def update(self, dt):
+        pass
+
+    def draw(self, window):
+        window.blit(self.image, resolution/2)
 
 class Scene:
     def __init__(self, sound_manager, asset_manager, last_scene_data=None):
@@ -156,15 +187,23 @@ class Scene:
         self.sceneOverData = None
         self.loaded_in = False
 
+        self.entities = []
 
         self.player = Player(resolution/2, self.sound_manager, self.asset_manager)
+        self.car = Car(self.sound_manager, self.asset_manager)
+
+        self.entities.append(self.player)
+        # self.entities.append(self.car)
+
         self.bullets = []
 
     def draw(self, window):
         window.fill(pallete[0])
         for bullet in self.bullets:
             bullet.draw(window)
-        self.player.draw(window)
+
+        for ent in self.entities:
+            ent.draw(window)
 
     def update(self, dt):
         if not self.loaded_in:
@@ -181,7 +220,8 @@ class Scene:
         
             signals.remove(entry)
 
-        self.player.update(dt)
+        for ent in self.entities:
+            ent.update(dt)
 
         for bullet in self.bullets:
             bullet.update(dt)
