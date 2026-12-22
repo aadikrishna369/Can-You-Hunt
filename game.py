@@ -84,8 +84,19 @@ class AssetManager:
     def __init__(self):
         self.assets = {}
 
-    def load_asset(self, name, path):
+        self.load_image("player", "assets/images/tile_0120.png", scale)
+        self.load_image("pistol", "assets/images/tile_0005.png", scale)
+        self.load_image("sniper", "assets/images/tile_0013.png", scale)
+        self.load_image("axe", "assets/images/tile_0009.png", scale)
+        self.load_image("bullet", "assets/images/bullet2.png", scale*0.6)
+
+    def load_font(self, name, path, size=18):
+        asset = pygame.font.Font(path, size)
+        self.assets[name] = asset
+
+    def load_image(self, name, path, scale=1):
         asset = pygame.image.load(path)
+        asset = pygame.transform.scale_by(asset, scale)
         self.assets[name] = asset
 
     def get_asset(self, name):
@@ -103,7 +114,7 @@ class Application:
 
         self.transition_manager = TransitionManager()
 
-        self.scenes = [Scene1, Scene2]
+        self.scenes = [Scene1,]
 
         self.currentScene = None
         self.currentSceneId = 0

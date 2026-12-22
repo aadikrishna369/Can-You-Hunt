@@ -1,4 +1,4 @@
-import pygame
+import pygame, math, random
 pygame.init()
 
 vec2 = pygame.math.Vector2
@@ -9,6 +9,24 @@ def clamp(x, minx, maxx):
     if x > maxx:
         return maxx
     return x
+
+def gray(x):
+    return int(clamp(x, 0, 255)), int(clamp(x, 0, 255)), int(clamp(x, 0, 255))
+
+def genRandomVec(mag=1,start_angle=0, end_angle=360):
+    v = vec2(1,0)
+    theta = start_angle + (start_angle-end_angle)*random.randint(0,100)/100
+    return v.rotate(theta)*mag
+
+def getMousePos():
+    return vec2(*pygame.mouse.get_pos())
+
+def lerpColor(ci, cf, t):
+    c = [0,0,0]
+    for i in range(3):
+        c[i] = ci[i] + (ci[i]-cf[i])*t
+        c[i] = int(clamp(c[i], 0, 255))
+    return c
 
 class Timer:
     def __init__(self, duration):
@@ -37,9 +55,8 @@ class Timer:
         self.time_elapsed = 0
         self.finished = False
 
-
-
-
+signals = []
+scale = 5
 resolution = vec2(800, 600)
 title = "Game game"
 display_fps = True
