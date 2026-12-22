@@ -97,6 +97,10 @@ class AssetManager:
         self.load_image("car3", "assets/images/car3.png", scale)
         self.load_image("car4", "assets/images/car4.png", scale)
 
+        self.load_image("stones", "assets/images/tile_0089_2.png", scale)
+        self.load_image("bush", "assets/images/tile_0039.png", scale)
+        self.load_image("plant", "assets/images/tile_0030.png", scale)
+
     def load_font(self, name, path, size=18):
         asset = pygame.font.Font(path, size)
         self.assets[name] = asset

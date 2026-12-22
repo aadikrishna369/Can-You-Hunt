@@ -129,7 +129,7 @@ class Bullet:
     def __init__(self, image, position, direction):
         
         self.position = position
-        self.speed = 800
+        self.speed = 900
         self.direction = vec2(1,0).rotate(direction)
 
         self.image = pygame.transform.rotate(image, -direction-90)
@@ -193,12 +193,15 @@ class Scene:
         self.car = Car(self.sound_manager, self.asset_manager)
 
         self.entities.append(self.player)
-        # self.entities.append(self.car)
-
+        self.entities.append(Placeholder(self.asset_manager.get_asset("stones"), vec2(100,500)))
+        self.entities.append(Placeholder(self.asset_manager.get_asset("plant"), vec2(500,300)))
+        self.entities.append(Placeholder(self.asset_manager.get_asset("bush"), vec2(400,10)))
+        self.entities.append(Placeholder(self.asset_manager.get_asset("bush"), vec2(600,500)))
+        
         self.bullets = []
 
     def draw(self, window):
-        window.fill(pallete[0])
+        window.fill("#84C669")
         for bullet in self.bullets:
             bullet.draw(window)
 
